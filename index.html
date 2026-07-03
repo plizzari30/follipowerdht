@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="facebook-domain-verification" content="fxcgl0goej79zxva101i97q4ol6jo8" />
+<title>Folli Power – Protocolo Capilar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Montserrat', sans-serif; background: #EBEBEB; color: #000; overflow-x: hidden; }
+
+  /* ── HERO ── */
+  #inicio {
+    background: #EBEBEB;
+    width: 100%;
+    padding-bottom: 40px;
+  }
+  .hero-logo {
+    display: block;
+    width: 5%;
+    min-width: 60px;
+    margin: 65px auto 0;
+  }
+  .hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(22px, 3.5vw, 42px);
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+    color: #CA7804;
+    padding: 20px 16px 10px;
+    line-height: 1.2;
+  }
+  .hero-title .red { color: #cc0703; }
+  .hero-title .black { color: #000; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 0.75fr 1.5fr 0.75fr;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 0;
+  }
+  .hero-features { display: flex; flex-direction: column; gap: 22px; padding: 10px 20px; }
+  .feature-row { display: flex; align-items: center; gap: 8px; }
+  .feature-row.right { flex-direction: row-reverse; text-align: right; }
+  .feature-row img { width: 28px; height: 28px; flex-shrink: 0; }
+  .feature-row .feat-text { font-family: 'Roboto', sans-serif; font-size: 15px; font-weight: 700; line-height: 1.3; }
+  .feat-text span { font-weight: 400; display: block; }
+  .hero-img { width: 100%; display: block; }
+  .hero-center { display: flex; justify-content: center; align-items: center; }
+
+  /* ── TICKER ── */
+  #carousel-container {
+    background: radial-gradient(circle, #3F3F3F, #000);
+    overflow: hidden;
+    padding: 18px 0;
+    position: relative;
+  }
+  .ticker-inner {
+    display: flex;
+    width: max-content;
+    animation: ticker 60s linear infinite;
+  }
+  .ticker-inner:hover { animation-play-state: paused; }
+  .ticker-text {
+    font-family: 'Roboto', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: #fff;
+    white-space: nowrap;
+    padding-right: 60px;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-cta-wrap { display: flex; justify-content: center; padding: 18px 16px 30px; background: radial-gradient(circle, #3F3F3F, #000); }
+
+  /* ── BOTÕES ── */
+  .btn-red {
+    display: inline-block;
+    background: linear-gradient(170deg, #F90C07, #CC0703);
+    color: #fff;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    padding: 16px 32px;
+    border-radius: 10px;
+    border: 3px solid #CC0703;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 7px 10px rgba(0,0,0,0.5);
+    transition: transform .2s, background .2s;
+    cursor: pointer;
+  }
+  .btn-red:hover { background: linear-gradient(170deg, #5D5D5C, #5D5D5C); transform: translateY(-3px); }
+  .btn-green {
+    display: inline-block;
+    background: linear-gradient(to right, #25D366, #1faa4b);
+    color: #fff;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    padding: 16px 32px;
+    border-radius: 10px;
+    border: none;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 8px 18px rgba(37,211,102,0.35);
+    transition: transform .2s, background .2s;
+    cursor: pointer;
+  }
+  .btn-green:hover { background: linear-gradient(to right, #22c55e, #15803d); transform: translateY(-2px); }
+  .btn-full { width: 100%; display: block; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 60px 20px; }
+  .section-dark { background: radial-gradient(circle, #3F3F3F 0%, #1A1A1A 100%); }
+  .section-black { background: #000; }
+  .section-white { background: #fff; }
+  .section-light { background: #EBEBEB; }
+
+  .section-title {
+    font-family: 'Roboto', sans-serif;
+    font-size: clamp(24px, 3vw, 35px);
+    font-weight: 900;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  .section-title.red { color: #CC0703; }
+  .section-title.white { color: #fff; }
+  .section-title.black { color: #000; }
+
+  /* ── PROBLEMA CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 40px;
+  }
+  .prob-card {
+    background: linear-gradient(135deg, #fff, #C8C8C8);
+    border: 3px solid #fff;
+    border-radius: 30px 0 30px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .prob-card img.card-img { width: 120px; height: 120px; object-fit: cover; border-radius: 16px; flex-shrink: 0; }
+  .prob-card-body h3 { font-family: 'Roboto', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .prob-card-body p { font-family: 'Roboto', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.5; }
+
+  /* ── PROVA SOCIAL ── */
+  .proof-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .proof-grid img { width: 100%; border-radius: 8px; display: block; }
+
+  /* ── SOBRE ── */
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    align-items: center;
+  }
+  .sobre-text { font-family: 'Roboto', sans-serif; font-size: 18px; line-height: 1.65; color: #000; }
+  .sobre-text b { font-weight: 700; }
+  .sobre-img { width: 100%; border-radius: 12px; }
+
+  /* ── ABOUT CARDS (composição, etc.) ── */
+  .about-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+
+  /* ── ALERTA ESTOQUE ── */
+  .estoque-banner {
+    background: linear-gradient(135deg, #960902, #600000);
+    border-radius: 30px;
+    padding: 24px 30px;
+    max-width: 95%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .estoque-banner img { width: 60px; flex-shrink: 0; }
+  .estoque-banner-text { flex: 1; }
+  .estoque-banner-text p { font-family: 'Roboto', sans-serif; color: #fff; font-size: 16px; font-weight: 300; line-height: 1.5; }
+  .estoque-banner-text strong { font-weight: 900; display: block; margin-top: 6px; color: #fff; font-size: 17px; }
+
+  /* ── PRICING ── */
+  #compre { background: #EBEBEB; padding: 60px 20px; }
+  .pricing-title { font-family: 'Roboto', sans-serif; font-size: clamp(24px,3vw,35px); font-weight: 900; text-align: center; text-transform: uppercase; margin-bottom: 8px; color: #000; }
+  .pricing-title span { color: #CC0703; }
+  .pricing-sub { font-family: 'Roboto', sans-serif; font-size: 17px; text-align: center; color: #000; margin-bottom: 40px; }
+
+  .pricing-container { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; }
+  .card-price {
+    background: #fff;
+    width: 280px;
+    border-radius: 20px;
+    padding: 25px 20px 30px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform .25s;
+    position: relative;
+  }
+  .card-price:hover { transform: translateY(-5px); }
+  .card-price.featured { border: 3px solid #CC0703; transform: scale(1.05); }
+  .card-price.featured:hover { transform: scale(1.05) translateY(-5px); }
+  .badge-price { background: #111; color: #fff; border-radius: 14px; padding: 16px 10px; margin-bottom: 20px; }
+  .badge-price h4 { font-size: 13px; margin-bottom: 6px; font-family: 'Roboto', sans-serif; }
+  .badge-price p { font-size: 17px; font-weight: 900; font-family: 'Roboto', sans-serif; color: #CC0703; }
+  .card-price img { width: 100%; max-width: 180px; margin: 12px auto; display: block; }
+  .card-price h3 { color: #CC0703; font-size: 17px; font-weight: 900; margin-top: 8px; font-family: 'Roboto', sans-serif; }
+  .card-bonus { font-size: 13px; font-weight: 700; margin: 6px 0; font-family: 'Roboto', sans-serif; }
+  .frete-bar { background: #CC0703; color: #fff; font-weight: 900; padding: 10px; margin: 14px -20px; font-family: 'Roboto', sans-serif; font-size: 14px; }
+  .price-block { margin-top: 12px; font-family: 'Roboto', sans-serif; }
+  .price-old { text-decoration: line-through; color: #777; font-size: 13px; font-weight: 700; display: block; margin-bottom: 4px; }
+  .price-label { font-size: 13px; font-weight: 700; }
+  .price-big { font-size: 30px; color: #CC0703; font-weight: 900; margin: 6px 0; display: block; }
+  .price-cash { font-size: 13px; font-weight: 700; }
+
+  /* ── GARANTIA ── */
+  .garantia-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 1000px; margin: 0 auto; align-items: center; }
+  .garantia-text h2 { font-family: 'Roboto', sans-serif; font-size: clamp(24px,3vw,35px); font-weight: 900; color: #fff; line-height: 1.2; margin-bottom: 20px; }
+  .garantia-text p { font-family: 'Roboto', sans-serif; font-size: 17px; color: #fff; line-height: 1.6; margin-bottom: 16px; }
+  .garantia-img { width: 100%; max-width: 380px; margin: 0 auto; display: block; }
+
+  /* ── FAQ ── */
+  .faq-wrap { max-width: 900px; margin: 0 auto; }
+  details {
+    border: 1px solid #CC0703;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  summary {
+    font-family: 'Roboto', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+    padding: 18px 20px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+  }
+  summary::after { content: '+'; font-size: 22px; color: #CC0703; }
+  details[open] summary::after { content: '–'; }
+  .faq-answer { padding: 16px 20px; background: #fff; font-family: 'Roboto', sans-serif; font-size: 16px; line-height: 1.6; border-top: 1px solid #eee; }
+
+  /* ── TRUST ICONS ── */
+  .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 700px; margin: 20px auto 40px; text-align: center; }
+  .trust-item img { width: 70px; margin: 0 auto 8px; display: block; }
+  .trust-item p { font-family: 'Roboto', sans-serif; font-size: 14px; font-weight: 700; }
+
+  /* ── ATENÇÃO FALSOS ── */
+  .atencao-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 1000px; margin: 0 auto; align-items: center; }
+  .atencao-text h2 { font-family: 'Roboto', sans-serif; font-size: clamp(24px,3vw,35px); font-weight: 900; color: #fff; line-height: 1.2; }
+  .atencao-text h2 span { color: red; }
+  .atencao-text p { font-family: 'Roboto', sans-serif; font-size: 16px; color: #fff; line-height: 1.6; margin: 14px 0; }
+  .atencao-img { width: 100%; border-radius: 12px; }
+
+  /* ── ESPECIALISTA / WHATSAPP ── */
+  .especialista-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; max-width: 1000px; margin: 0 auto; align-items: center; }
+  .especialista-grid img { width: 100px; }
+  .especialista-text h2 { font-family: 'Roboto', sans-serif; font-size: clamp(22px,2.5vw,35px); font-weight: 900; color: #000; line-height: 1.2; margin-bottom: 12px; }
+  .especialista-text p { font-family: 'Roboto', sans-serif; font-size: 17px; color: #000; margin-bottom: 20px; line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer { background: #000; color: #fff; padding: 40px 20px; }
+  .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+  .footer-col h4 { font-family: 'Roboto', sans-serif; font-size: 15px; font-weight: 900; margin-bottom: 12px; }
+  .footer-col p, .footer-col a { font-family: 'Roboto', sans-serif; font-size: 13px; color: #ccc; line-height: 1.8; text-decoration: none; display: block; }
+  .footer-col a:hover { color: #fff; }
+  .footer-logo-img { width: 40px; margin-bottom: 8px; }
+  .footer-disclaimer { max-width: 1200px; margin: 30px auto 0; border-top: 1px solid #333; padding-top: 20px; font-family: 'Roboto', sans-serif; font-size: 12px; color: #666; line-height: 1.8; text-align: center; }
+  .payment-img { width: 100%; max-width: 180px; margin-top: 10px; }
+
+  /* ── RESPONSIVO ── */
+  @media (max-width: 768px) {
+    .hero-logo { width: 15%; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-features.left-col { order: 2; }
+    .hero-features.right-col { order: 3; }
+    .hero-center { order: 1; }
+    .feature-row.right { flex-direction: row; text-align: left; }
+    .proof-grid { grid-template-columns: 1fr; }
+    .sobre-grid { grid-template-columns: 1fr; }
+    .garantia-grid { grid-template-columns: 1fr; }
+    .atencao-grid { grid-template-columns: 1fr; }
+    .especialista-grid { grid-template-columns: 1fr; }
+    .card-price.featured { transform: none; }
+    .card-price.featured:hover { transform: translateY(-5px); }
+    .trust-grid { grid-template-columns: 1fr; }
+    .btn-red, .btn-green { width: 100%; margin: 6px 0; }
+    footer { text-align: center; }
+  }
+
+  /* ── SECTION DIVIDER ── */
+  .text-center { text-align: center; }
+  .mt-30 { margin-top: 30px; }
+  .mt-50 { margin-top: 50px; }
+  .mb-30 { margin-bottom: 30px; }
+  .sub-text { font-family: 'Roboto', sans-serif; font-size: 16px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section id="inicio" class="section-light">
+  <img class="hero-logo" src="https://follipowerdht.com.br/wp-content/uploads/2026/02/logotipo2.png" alt="Folli Power Logo">
+
+  <h1 class="hero-title">
+    <span class="red">O Protocolo COMPROVADO contra queda de cabelo</span><br>
+    <span class="black">ideal para homens acima de 30 anos.</span>
+  </h1>
+
+  <div class="hero-grid">
+    <!-- esquerda -->
+    <div class="hero-features left-col">
+      <div class="feature-row right">
+        <div class="feat-text">Protocolo estruturado <span>(3, 5 ou 12 meses)</span></div>
+        <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/visto2.png" alt="✓">
+      </div>
+      <div class="feature-row right">
+        <div class="feat-text">Sem efeitos colaterais <span>com absorção 10X mais rápida</span></div>
+        <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/visto2.png" alt="✓">
+      </div>
+    </div>
+
+    <!-- centro: imagem produto -->
+    <div class="hero-center">
+      <img class="hero-img" src="https://follipowerdht.com.br/wp-content/uploads/2026/05/banner-site-1.png" alt="Folli Power produto">
+    </div>
+
+    <!-- direita -->
+    <div class="hero-features right-col">
+      <div class="feature-row">
+        <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/visto2.png" alt="✓">
+        <div class="feat-text">Foco em continuidade <span>e manutenção</span></div>
+      </div>
+      <div class="feature-row">
+        <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/visto2.png" alt="✓">
+        <div class="feat-text">Formato em pó <span>Para melhor adesão e constância</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mt-30">
+    <a href="#compre" class="btn-red">ACABAR COM A CALVÍCIE AGORA</a>
+  </div>
+</section>
+
+<!-- ══════════════ TICKER ══════════════ -->
+<div id="carousel-container">
+  <div class="ticker-inner">
+    <span class="ticker-text">GARANTIA DE 90 DIAS + FRETE GRÁTIS PARA TODO O BRASIL &bull; GARANTIA DE 90 DIAS + FRETE GRÁTIS PARA TODO O BRASIL &bull; GARANTIA DE 90 DIAS + FRETE GRÁTIS PARA TODO O BRASIL &bull; GARANTIA DE 90 DIAS + FRETE GRÁTIS PARA TODO O BRASIL &bull; GARANTIA DE 90 DIAS + FRETE GRÁTIS PARA TODO O BRASIL &bull; </span>
+    <span class="ticker-text">GARANTIA DE 90 DIAS + FRETE GRÁTIS PARA TODO O BRASIL &bull; GARANTIA DE 90 DIAS + FRETE GRÁTIS PARA TODO O BRASIL &bull; GARANTIA DE 90 DIAS + FRETE GRÁTIS PARA TODO O BRASIL &bull; GARANTIA DE 90 DIAS + FRETE GRÁTIS PARA TODO O BRASIL &bull; GARANTIA DE 90 DIAS + FRETE GRÁTIS PARA TODO O BRASIL &bull; </span>
+  </div>
+  <div class="ticker-cta-wrap">
+    <a href="#compre" class="btn-red">ACABAR COM A CALVÍCIE AGORA</a>
+  </div>
+</div>
+
+<!-- ══════════════ PROBLEMAS ══════════════ -->
+<section class="section section-light">
+  <h2 class="section-title red" style="padding-top:20px">
+    Você já tem mais de 30 anos e ainda não sabe<br>
+    <span style="color:#000">a verdade sobre a queda de cabelo?</span>
+  </h2>
+
+  <div class="cards-grid">
+    <div class="prob-card">
+      <img class="card-img" src="https://follipowerdht.com.br/wp-content/uploads/2026/02/Queda-acelerada.jpg-scaled.webp" alt="Queda acelerada">
+      <div class="prob-card-body">
+        <h3>Queda acelerada após os 30 anos</h3>
+        <p>Após os 30, o aumento da conversão da testosterona em DHT pela enzima 5-alfa redutase pode intensificar o afinamento dos folículos, favorecendo a queda progressiva e a perda de densidade capilar.</p>
+      </div>
+    </div>
+    <div class="prob-card">
+      <img class="card-img" src="https://follipowerdht.com.br/wp-content/uploads/2026/02/Entradas-mais-profundas.jpg-scaled.webp" alt="Entradas mais profundas">
+      <div class="prob-card-body">
+        <h3>Entradas ficando mais profundas</h3>
+        <p>O aumento da ação do hormônio DHT nos folículos da linha frontal contribui para o enfraquecimento gradual das raízes, favorecendo o recuo progressivo das entradas.</p>
+      </div>
+    </div>
+    <div class="prob-card">
+      <img class="card-img" src="https://follipowerdht.com.br/wp-content/uploads/2026/02/Falhas-na-coroa.jpg-scaled.webp" alt="Falhas na coroa">
+      <div class="prob-card-body">
+        <h3>Falhas na coroa aumentando</h3>
+        <p>A sensibilidade dos folículos da região da coroa ao DHT pode acelerar o afinamento local, criando áreas com menor densidade e falhas cada vez mais visíveis.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center">
+    <a href="#compre" class="btn-red">RECUPERAR A SAÚDE CAPILAR</a>
+  </div>
+</section>
+
+<!-- ══════════════ PROVA REAL ══════════════ -->
+<section class="section section-dark">
+  <h2 class="section-title white">Confira a prova REAL de que o<br><span style="color:#CC0703">Folli Power realmente funciona</span></h2>
+
+  <div class="proof-grid">
+    <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/Untitled-111.webp" alt="Resultado 1">
+    <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/pv3.webp" alt="Resultado 2" style="max-height:350px;object-fit:cover;">
+    <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/Untitled-119.webp" alt="Resultado 3">
+    <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/pv1.webp" alt="Resultado 4" style="max-height:335px;object-fit:cover;">
+  </div>
+</section>
+
+<!-- ══════════════ PEDIDO RÁPIDO CTA ══════════════ -->
+<section class="section section-black text-center">
+  <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/3-2.webp" alt="entrega" style="width:160px;margin:0 auto 20px;display:block;">
+  <p class="sub-text" style="color:#fff;max-width:700px;margin:0 auto 24px;">Faça o pedido do Protocolo Folli Power agora e receba o código de rastreamento dos correios em menos de 24 horas.</p>
+  <a href="#compre" class="btn-red">SIM, QUERO O PROTOCOLO AGORA</a>
+</section>
+
+<!-- ══════════════ SOBRE O PROTOCOLO ══════════════ -->
+<section id="sobre" class="section section-light">
+  <h2 class="section-title red">O que é o Protocolo Folli Power<br><span style="color:#000">e como ele atua no combate da calvície?</span></h2>
+
+  <div class="sobre-grid">
+    <div>
+      <p class="sobre-text">O <b>Protocolo Folli Power – Capilar System Pro</b> é uma abordagem completa e estruturada desenvolvida para homens que enfrentam queda capilar progressiva. Em vez de atuar apenas na superfície, o protocolo foca na modulação da enzima 5-alfa redutase, relacionada à conversão da testosterona em DHT, hormônio que contribui para o afinamento dos fios. Com suporte nutricional estratégico, ação antioxidante e fortalecimento da estrutura capilar, o método cria um ambiente mais favorável para a manutenção da saúde dos folículos ao longo do uso contínuo.</p>
+    </div>
+    <div>
+      <img class="sobre-img" src="https://follipowerdht.com.br/wp-content/uploads/2026/02/Untitled-13-2.webp" alt="Folli Power produto">
+    </div>
+  </div>
+
+  <div class="about-cards">
+    <div class="prob-card">
+      <img class="card-img" src="https://follipowerdht.com.br/wp-content/uploads/2026/02/Composficao.webp" alt="Composição" style="height:140px;object-fit:cover;">
+      <div class="prob-card-body">
+        <h3>Composição estratégica</h3>
+        <p>A combinação de colágeno, Pinus Pinaster, ácido hialurônico, silício orgânico, biotina, vitaminas A, C, B5, B12 e D, além de zinco, resveratrol e selênio, oferece suporte nutricional e antioxidante.</p>
+      </div>
+    </div>
+    <div class="prob-card">
+      <img class="card-img" src="https://follipowerdht.com.br/wp-content/uploads/2026/02/diferente-dos-comuns.webp" alt="Diferente" style="height:140px;object-fit:cover;">
+      <div class="prob-card-body">
+        <h3>Diferente das soluções comuns</h3>
+        <p>Enquanto shampoos antiqueda, tônicos temporários e soluções pontuais atuam de forma superficial, o Protocolo Folli Power é estruturado com uso contínuo para oferecer suporte mais completo.</p>
+      </div>
+    </div>
+    <div class="prob-card">
+      <img class="card-img" src="https://follipowerdht.com.br/wp-content/uploads/2026/02/ativ2acao.webp" alt="Mecanismo AFP" style="height:140px;object-fit:cover;">
+      <div class="prob-card-body">
+        <h3>Mecanismo AFP® de ativação</h3>
+        <p>Baseado em modulação da 5-alfa redutase, suporte nutricional, ação antioxidante e fortalecimento estrutural, cria um ambiente equilibrado para manutenção dos folículos — aumentando em até 5x a resistência dos fios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══════════════ ALERTA ESTOQUE ══════════════ -->
+<section class="section section-white">
+  <div class="estoque-banner">
+    <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/warning-caution-sign-on-transparent-background-free-png-1536x886-1.webp" alt="Atenção">
+    <div class="estoque-banner-text">
+      <p>Devido à alta procura pelo protocolo, nossos kits do Folli Power – Capilar System Pro estão próximos do limite de estoque.</p>
+      <strong>ÚLTIMAS UNIDADES DISPONÍVEIS!</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PRICING ══════════════ -->
+<section id="compre">
+  <h2 class="pricing-title"><span>Não espere mais para cuidar da sua autoestima</span><br>Recupere a sua saúde capilar hoje</h2>
+  <p class="pricing-sub">Aproveite uma condição especial e inicie seu Folli Power – Capilar System Pro hoje mesmo!</p>
+
+  <div class="pricing-container">
+
+    <!-- CARD 12 meses -->
+    <div class="card-price">
+      <div class="badge-price">
+        <h4>12 MESES DE<br>PROTOCOLO</h4>
+        <p>RECOMENDADO</p>
+      </div>
+      <img src="https://follipowerdht.com.br/wp-content/uploads/2026/05/4.png" alt="Kit 12 meses">
+      <h3><strong>12 MESES</strong></h3>
+      <p class="card-bonus"><strong>LEVE + 3 BRINDES</strong></p>
+      <div class="frete-bar">FRETE GRÁTIS</div>
+      <div class="price-block">
+        <span class="price-old"><strong>DE R$ 935,20</strong></span>
+        <span class="price-label"><strong>POR APENAS 12X</strong></span>
+        <span class="price-big">R$ 75,19</span>
+        <span class="price-cash"><strong>OU R$ 727,00 À VISTA</strong></span>
+      </div>
+      <a href="https://seguro.payt.com.br/a/r0oZRVZBCbgjno6P/?split=12" class="btn-green btn-full mt-30">COMPRAR AGORA!</a>
+    </div>
+
+    <!-- CARD 5 meses (DESTAQUE) -->
+    <div class="card-price featured">
+      <div class="badge-price">
+        <h4>5 MESES DE<br>PROTOCOLO</h4>
+        <p>MAIS ESCOLHIDO</p>
+      </div>
+      <img src="https://follipowerdht.com.br/wp-content/uploads/2026/05/5.png" alt="Kit 5 meses">
+      <h3><strong>5 MESES</strong></h3>
+      <p class="card-bonus"><strong>LEVE + 2 BRINDES</strong></p>
+      <div class="frete-bar">FRETE GRÁTIS</div>
+      <div class="price-block">
+        <span class="price-old"><strong>DE R$ 615,20</strong></span>
+        <span class="price-label"><strong>POR APENAS 12X</strong></span>
+        <span class="price-big">R$ 44,16</span>
+        <span class="price-cash"><strong>OU R$ 427,00 À VISTA</strong></span>
+      </div>
+      <a href="https://seguro.payt.com.br/a/Zrv4l6BpUAK07vg6/?split=12" class="btn-green btn-full mt-30">COMPRAR AGORA!</a>
+    </div>
+
+    <!-- CARD 3 meses -->
+    <div class="card-price">
+      <div class="badge-price">
+        <h4>3 MESES DE<br>PROTOCOLO</h4>
+        <p style="color:#fff">+ BARATO</p>
+      </div>
+      <img src="https://follipowerdht.com.br/wp-content/uploads/2026/05/6.png" alt="Kit 3 meses" style="max-width:130px;">
+      <h3 style="padding-top:10px"><strong>3 MESES</strong></h3>
+      <p class="card-bonus"><strong>LEVE + 1 BRINDE</strong></p>
+      <div class="frete-bar">FRETE GRÁTIS</div>
+      <div class="price-block">
+        <span class="price-old"><strong>DE R$ 556,10</strong></span>
+        <span class="price-label"><strong>POR APENAS 12X</strong></span>
+        <span class="price-big">R$ 35,89</span>
+        <span class="price-cash"><strong>OU R$ 347,00 À VISTA</strong></span>
+      </div>
+      <a href="https://seguro.payt.com.br/a/dXvK2wlzcXQxlWV4/?split=12" class="btn-green btn-full mt-30">COMPRAR AGORA!</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════ GARANTIA ══════════════ -->
+<section class="section section-black">
+  <div class="garantia-grid">
+    <div class="garantia-text">
+      <h2>Nós assumimos todo o risco!</h2>
+      <p>Use o Folli Power – Capilar System Pro por até 90 dias e, se você sentir que o protocolo não atendeu às suas expectativas, basta falar com nosso suporte e solicitar o reembolso conforme a política vigente. Sem burocracias desnecessárias.</p>
+      <p>Você garante hoje o desconto especial, inicia seu protocolo completo e ainda conta com 90 dias de garantia de satisfação, porque confiamos na qualidade do método e na consistência do uso contínuo.</p>
+      <a href="#compre" class="btn-red">QUERO A GARANTIA FOLLI POWER</a>
+    </div>
+    <div>
+      <img class="garantia-img" src="https://follipowerdht.com.br/wp-content/uploads/2026/05/garantia-site-novo.png" alt="Garantia 90 dias">
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FAQ ══════════════ -->
+<section class="section section-light">
+  <h2 class="section-title" style="color:#CC0703">PERGUNTAS FREQUENTES</h2>
+
+  <div class="faq-wrap">
+    <details>
+      <summary>Em quanto tempo começo a ver resultados com o Folli Power?</summary>
+      <div class="faq-answer">Os resultados variam de pessoa para pessoa, mas geralmente as primeiras percepções de redução da queda e fortalecimento dos fios aparecem após algumas semanas de uso contínuo. Protocolos de 3, 5 ou 12 meses permitem acompanhar a evolução de forma progressiva.</div>
+    </details>
+    <details>
+      <summary>Como devo usar o Folli Power no dia a dia?</summary>
+      <div class="faq-answer">Basta consumir 1 dose diária conforme o rótulo, misturando o pó em água ou bebida fria. O mais importante é manter a constância no uso para favorecer o ambiente saudável dos folículos.</div>
+    </details>
+    <details>
+      <summary>O Folli Power substitui shampoos ou tratamentos capilares?</summary>
+      <div class="faq-answer">Ele pode ser usado junto com sua rotina normal de cuidados. O protocolo atua oferecendo suporte nutricional e estrutural ao ambiente capilar, enquanto shampoos e tônicos atuam de forma externa.</div>
+    </details>
+    <details>
+      <summary>Para quem o Folli Power é indicado?</summary>
+      <div class="faq-answer">É indicado principalmente para homens acima de 30 anos com entradas, falhas na coroa ou afinamento progressivo dos fios, especialmente para quem já tentou soluções pontuais sem resultados consistentes.</div>
+    </details>
+  </div>
+
+  <div class="text-center mt-50 mb-30">
+    <h2 class="section-title black">Está com dúvidas sobre comprar online?</h2>
+    <p class="sub-text mb-30">Fique tranquilo, nosso processo é seguro e a entrega é prática.</p>
+  </div>
+
+  <div class="trust-grid">
+    <div class="trust-item">
+      <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/visto5.png" alt="Confiável">
+      <p>Produto totalmente confiável</p>
+    </div>
+    <div class="trust-item">
+      <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/aperto.png" alt="Seguro">
+      <p>Dados pessoais e financeiros protegidos</p>
+    </div>
+    <div class="trust-item">
+      <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/box.png" alt="Entrega">
+      <p>Entrega rápida e dentro do prazo estimado</p>
+    </div>
+  </div>
+
+  <div class="text-center mt-30">
+    <a href="#compre" class="btn-red">COMPRAR FOLLI POWER AGORA</a>
+  </div>
+</section>
+
+<!-- ══════════════ ESPECIALISTA / WHATSAPP ══════════════ -->
+<section class="section section-light" style="border-top:2px solid #ddd;">
+  <div class="especialista-grid">
+    <div class="text-center">
+      <a href="https://wa.me/5549988479525?text=Ol%C3%A1%2C%20acabei%20de%20ver%20o%20site%20oficial%20e%20gostaria%20de%20tirar%20algumas%20d%C3%BAvidas%20sobre%20o%20protocolo.%20Pode%20me%20ajudar%3F">
+        <img src="https://follipowerdht.com.br/wp-content/uploads/2026/02/zap-1-2-1-1021x1024-1.png" alt="WhatsApp" style="width:90px;">
+      </a>
+    </div>
+    <div class="especialista-text">
+      <h2>Quer falar com um de nossos especialistas?</h2>
+      <p>Em caso de dúvidas, nossa equipe está disponível no WhatsApp para responder suas perguntas e orientar você no protocolo Folli Power – Capilar System Pro.</p>
+      <a href="https://wa.me/5549988479525?text=Ol%C3%A1%2C%20acabei%20de%20ver%20o%20site%20oficial%20e%20gostaria%20de%20tirar%20algumas%20d%C3%BAvidas%20sobre%20o%20protocolo.%20Pode%20me%20ajudar%3F" class="btn-green">FALAR COM ESPECIALISTA AGORA</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <img class="footer-logo-img" src="https://follipowerdht.com.br/wp-content/uploads/2026/02/logotipo2.png" alt="Logo">
+      <h4>FOLLI POWER</h4>
+      <p>2026 © FOLLI POWER<br>Todos os direitos reservados</p>
+    </div>
+    <div class="footer-col">
+      <h4>TERMOS</h4>
+      <a href="/termos-de-uso">Termos de Uso</a>
+      <a href="/politicas-de-privacidade">Políticas de Privacidade</a>
+    </div>
+    <div class="footer-col">
+      <h4>AVISO</h4>
+      <p>Este site não faz parte do Facebook nem da Facebook Inc. FACEBOOK é uma marca registrada da FACEBOOK, Inc.</p>
+    </div>
+    <div class="footer-col">
+      <h4>FORMAS DE PAGAMENTO</h4>
+      <img class="payment-img" src="https://follipowerdht.com.br/wp-content/uploads/2026/02/compra.webp" alt="Formas de pagamento">
+    </div>
+    <div class="footer-col">
+      <h4>MAPA DO SITE</h4>
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre o Método</a>
+      <a href="#compre">Compre Agora</a>
+    </div>
+  </div>
+  <p class="footer-disclaimer">
+    Este produto não é um medicamento. Consulte um médico antes de usar. Resultados podem variar de pessoa para pessoa.
+  </p>
+</footer>
+
+</body>
+</html>
